@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIBI Downloader - SD Negeri Kapuk 01</title>
+  <meta name="description" content="Aplikasi Unduh Otomatis Buku Teks Kurikulum Merdeka Edisi Revisi SIBI Kemendikdasmen ke Google Drive - SD Negeri Kapuk 01" />
+
+  <!-- Favicon Resmi SD Negeri Kapuk 01 -->
+  <link rel="icon" type="image/png" href="logo-sdnkapuk01.png" />
+  <link rel="apple-touch-icon" href="logo-sdnkapuk01.png" />
+
+  <!-- Font & Styling Minimalis Tanpa Scroll Ganda -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8f7f3;
+      color: #0f2942;
+    }
+
+    /* Layar Pemuatan Awal (Splash Loader) */
+    #loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f2942 0%, #1e466e 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .logo-wrapper {
+      width: 72px;
+      height: 72px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .loader-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin-bottom: 4px;
+    }
+
+    .loader-subtitle {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Iframe Pembungkus Web App GAS */
+    #gas-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen Saat Menunggu Cold-Start Server Google Apps Script -->
+  <div id="loader-overlay">
+    <div class="logo-wrapper">
+      <img
+        src="logo-sdnkapuk01.png"
+        alt="Logo SD Negeri Kapuk 01"
+        onerror="this.src='https://placehold.co/80x80/0f2942/ffffff?text=SDN+01'"
+      />
+    </div>
+    <div class="loader-title">SIBI Downloader</div>
+    <div class="loader-subtitle">SD Negeri Kapuk 01 &bull; Memuat Koleksi Buku Kurikulum Merdeka...</div>
+    <div class="spinner"></div>
+  </div>
+
+  <!-- GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) DARI GOOGLE APPS SCRIPT ANDA -->
+  <iframe
+    id="gas-frame"
+    src="https://script.google.com/macros/s/AKfycbyUSf2vVdpgESbqLbIiDIi9PDHSuxzQWww5hlmQ4Ao6plwQxiOiVIlLOxh_z0i6ueHd1Q/exec"
+    title="SIBI Downloader - SD Negeri Kapuk 01"
+    allow="clipboard-read; clipboard-write; popups; popups-to-escape-sandbox"
+    onload="hideLoader()"
+  ></iframe>
+
+  <script>
+    function hideLoader() {
+      const overlay = document.getElementById("loader-overlay");
+      if (overlay) {
+        overlay.classList.add("hidden");
+      }
+    }
+
+    // Pengaman otomatis menutup splash screen maksimal setelah 6 detik
+    setTimeout(hideLoader, 6000);
+  </script>
+</body>
+</html>
